@@ -105,7 +105,8 @@
 - [x] Phase 0 — notes.md / python/tour.py + tour_test.py (6 tests pass) / go/tour/tour.go + tour_test.go (7 tests pass)
 - [x] Phase 1 — notes.md (4アンチパターン解説) / python (6 tests pass) / go (6 tests pass)
 - [x] Phase 2 — notes.md (8 building blocks) / python (55 tests pass) / go (~50 subtests pass)
-- [ ] Phase 3
+- [x] Phase 3 — notes.md (UseCase/Repository/UoW/DTO/CompositionRoot) / python integration (5 tests pass) / go integration (5 tests pass) / 3 層構造の確立
+- [ ] Phase 4
 - [ ] Phase 2
 - [ ] Phase 3
 - [ ] Phase 4
