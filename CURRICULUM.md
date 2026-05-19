@@ -99,7 +99,7 @@
 |---|---|
 | 9.1 | アンチパターン図鑑 — Anemic Domain / Repository as DAO / Service-oriented hell / Smart UI |
 | 9.2 | Strangler Fig パターン — レガシー Django を段階置換 |
-| 9.3 | yorozu の Review/Agent をリファクタリング（実地演習） |
+| 9.3 | 自分が関わっている実プロジェクトのコードを段階的にリファクタリング（実地演習） |
 | 9.4 | Modular Monolith — Clean Arch を全社全部適用しない現実解 |
 | 9.5 | 判断フローチャート — このコードに DDD を適用すべきか？ |
 

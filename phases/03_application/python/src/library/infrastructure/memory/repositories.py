@@ -2,6 +2,19 @@
 
 Phase 4 で SQLite/Postgres 実装に置き換えても、Application 層は無変更で動く。
 それが Port & Adapter 設計の証明。
+
+------------------------------------------------------------------
+Python 学習者向けメモ — Adapter (Infrastructure) を書く
+------------------------------------------------------------------
+- ここは Port (Protocol) を満たす具体実装の置き場
+- `class InMemoryMemberRepository(MemberRepository):` のように Protocol を継承して書くと:
+    * Protocol のシグネチャをコード上で明示できる (IDE / pyright で齟齬を即検出)
+    * 構造的部分型 (継承なし) でも動くが、ここでは「私はこの Port を満たす」を明示するために継承
+- VO (MemberId) を dict のキーに使えるのは、frozen=True dataclass が __hash__ を
+  自動生成しているおかげ。これが「Value Object を VO として書く」効用のひとつ
+- 検索メソッドの線形探索 (`for loan in self._store.values(): ...`) は In-Memory だから許される。
+  SQL 実装になれば WHERE 句に置き換わる
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

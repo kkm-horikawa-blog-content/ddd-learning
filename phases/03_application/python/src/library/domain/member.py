@@ -5,6 +5,31 @@ Member は Aggregate Root。
   - active_loan_ids の数 <= MAX_ACTIVE_LOANS (=3)
   - is_overdue=True のとき新規貸出不可
   - active_loan_ids に重複なし
+
+------------------------------------------------------------------
+Python 学習者向けメモ — このファイルで登場する Python 機能
+------------------------------------------------------------------
+- set[LoanId] / frozenset[LoanId]:
+    set は重複を許さないコレクション。add / remove が O(1) で速い。
+    「active な貸出 ID の集合」のように「重複が無い・順序に意味が無い」ものに最適。
+    frozenset は不変版の set。外向き property で frozenset に変換することで、
+    呼び出し側が誤って add / remove して内部状態を壊すのを防いでいる。
+
+- クラス属性 (MAX_ACTIVE_LOANS = 3):
+    __init__ の外、クラス直下に書いた変数は「全インスタンスで共有される定数」になる。
+    `Member.MAX_ACTIVE_LOANS` でクラスから直接アクセスもできる。
+    定数をクラスの責務として閉じ込めるための慣用句。
+
+- `set(x) if x else set()`:
+    引数 (active_loan_ids) が None や空集合 / 空リストならまっさらな set を作り、
+    そうでなければコピーを作る。「ミュータブルなデフォルト引数」は Python のよくある罠で、
+    `def __init__(self, ..., x: set = set())` と書くと全インスタンスで同じ set を共有してしまう。
+    だから「デフォルトは None にして、中で空 set を作る」のが定石。
+
+- `<class> | None`:
+    Python 3.10+ の Union 型構文。古い書き方は `Optional[<class>]`。
+    どちらも「<class> または None」の意味。
+------------------------------------------------------------------
 """
 
 from __future__ import annotations
@@ -23,6 +48,7 @@ from library.domain.value_objects import BookId, LoanId, LoanPeriod, MemberId
 class Member:
     """会員 Aggregate Root。"""
 
+    # クラス属性 = 「全 Member 共通の不変条件パラメータ」。ドメインルールがクラスに閉じている
     MAX_ACTIVE_LOANS = 3
 
     def __init__(
@@ -32,14 +58,17 @@ class Member:
         active_loan_ids: set[LoanId] | None = None,
         is_overdue: bool = False,
     ) -> None:
+        # Fail Fast: 不正な状態の Member を作らせない
         if not name:
             raise ValueError("member name cannot be empty")
         self._id = id
         self._name = name
+        # ミュータブルなデフォルト引数の罠を避けつつ、コピーで防御的に保持
         self._active_loan_ids: set[LoanId] = (
             set(active_loan_ids) if active_loan_ids else set()
         )
         self._is_overdue = is_overdue
+        # Domain Event を貯めるバッファ。外からは pull_events() でしか取り出させない
         self._pending_events: list[object] = []
 
     # --- 読み取り (property で外には書き換え不可を表現) ---
@@ -54,6 +83,8 @@ class Member:
 
     @property
     def active_loan_ids(self) -> frozenset[LoanId]:
+        # 外には不変版 (frozenset) を返す。
+        # `member.active_loan_ids.add(...)` のような書き換えを禁止する防御
         return frozenset(self._active_loan_ids)
 
     @property
@@ -151,7 +182,15 @@ class Member:
     # --- Domain Event の取り出し (Step 2.6) ---
 
     def pull_events(self) -> list[object]:
-        """貯まったイベントを取り出す。pull すると Aggregate 内からは消える。"""
+        """貯まったイベントを取り出す。pull すると Aggregate 内からは消える。
+
+        Python 知識補足:
+        - 一度参照を別名 (events) に逃がしてから空リストに置き換えるイディオム。
+          こうしておくと「呼び出し側のリストと内部の self._pending_events が
+          別物になる」ので、以降に新しいイベントが溜まっても整合性が崩れない。
+        - 同じ目的は `events, self._pending_events = self._pending_events, []`
+          (タプル代入) でも書ける。好みの問題。
+        """
         events = self._pending_events
         self._pending_events = []
         return events

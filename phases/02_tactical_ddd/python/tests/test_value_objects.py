@@ -1,4 +1,11 @@
-"""Step 2.2 Value Object のテスト。"""
+"""Step 2.2 Value Object のテスト。
+
+Python 学習者向けメモ — pytest のクラスでテストをグループ化:
+- `class TestXxx:` の中に test_* メソッドを並べると、pytest はクラス単位で
+  「関連するテストの塊」として扱ってくれる
+- 必須ではないが、対象 (MemberId, BookId, Money, ...) ごとに視覚的に分離できて読みやすい
+- unittest.TestCase を継承する必要はない。ただの素朴な class でよい
+"""
 
 from __future__ import annotations
 
@@ -26,6 +33,9 @@ class TestMemberId:
         assert hash(a) == hash(b)
 
     def test_immutable(self) -> None:
+        # frozen=True dataclass は属性再代入を試みると FrozenInstanceError を投げる。
+        # `# type: ignore[misc]` は「型チェッカ (pyright/mypy) にこの行のエラーを黙らせる」
+        # 指示。frozen 属性への代入は型チェック時もエラーになるので、テストでは抑制する
         m = MemberId(value="m-001")
         with pytest.raises(Exception):
             m.value = "m-999"  # type: ignore[misc]

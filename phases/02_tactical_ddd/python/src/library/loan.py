@@ -5,6 +5,25 @@ Loan は Aggregate Root。
   - due_at > borrowed_at
   - returned_at は borrowed_at 以降
   - 一度返却したら状態は不変
+
+------------------------------------------------------------------
+Python 学習者向けメモ — このファイルで登場する Python 機能
+------------------------------------------------------------------
+- VO (LoanWindow) と Entity (Loan) が同居する例:
+    LoanWindow は「貸出日 + 返却期限」のセットで値そのものに意味がある (= VO)。
+    Loan は「ID で同一性を持つ貸出記録」(= Entity)。
+    同じファイルに置いてもよいが、責務はきっちり分かれている。
+
+- @classmethod としての Factory (Loan.issue):
+    インスタンス生成の中で「ID 発番 + 期間計算 + 不変条件チェック」をまとめて行う。
+    呼び出し側は `Loan(id=..., member_id=..., ...)` のような長い引数列を組まずに済む。
+    DDD の Factory パターン (Step 2.7) の代表的な実装形。
+
+- Money.multiply(days_over):
+    金額 × 数量 を VO のメソッドとして実装。
+    呼び出し側で `fine_per_day.yen * days_over` を計算してまた Money に詰め直す、
+    のような Primitive Obsession を避けるための作法。
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

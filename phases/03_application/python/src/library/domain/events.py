@@ -2,7 +2,14 @@
 
 過去形命名。frozen=True で不変。
 このフェーズでは Aggregate 内に貯めて、外部から pull する形で扱う。
-配信（EventBus）は Phase 4 で扱う。
+配信 (EventBus) は Phase 4 で扱う。
+
+Python 学習者向けメモ:
+- Domain Event は「起こった事実」の記録。frozen=True dataclass がうってつけ
+  (= 過去のことだから絶対に書き換わってはいけない、という意図を型で表現)
+- 「BookBorrowed」のように過去形/受動態の命名にするのが DDD の慣習
+- このフェーズでは Event を作って Aggregate 内のリストに溜めておくだけ。
+  実際の配信 (publisher / subscriber) は Phase 4 (EventBus) で扱う
 """
 
 from __future__ import annotations

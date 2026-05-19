@@ -1,4 +1,11 @@
-"""Step 2.4 Book Aggregate のテスト。"""
+"""Step 2.4 Book Aggregate のテスト。
+
+Python 学習者向けメモ:
+- make_book / make_member のような小さな「テスト用ヘルパー関数」を上の方に置くのは
+  pytest の慣用句。固定 ID やデフォルト値の繰り返しを減らせる
+- pytest の fixture でも書けるが、関数引数で fixture を受け取る形になり読みづらい場合は
+  普通の関数で十分
+"""
 
 from __future__ import annotations
 
@@ -9,6 +16,7 @@ from library.value_objects import BookId, MemberId
 
 
 def make_book(title: str = "Clean Architecture") -> Book:
+    # ID 採番は Factory メソッド BookId.new() に任せ、テスト本体には値を露出しない
     return Book(id=BookId.new(), title=title)
 
 

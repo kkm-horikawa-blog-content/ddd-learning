@@ -1,7 +1,26 @@
 """Step 3.1 Use Case: 貸出 — Phase 3 の主役
 
-Phase 1 の borrow_book 関数（God Function）が、ここでは「手続きの記述」に絞られていることを
+Phase 1 の borrow_book 関数 (God Function) が、ここでは「手続きの記述」に絞られていることを
 注目してほしい。ビジネスルールの判定は Member / Book / Loan の Aggregate メソッドに任せている。
+
+------------------------------------------------------------------
+Python 学習者向けメモ — Use Case を Python で書くときの定型
+------------------------------------------------------------------
+- 1 Use Case = 1 クラス (Interactor パターン):
+    呼び出し点は `execute(cmd) -> result` の 1 メソッドだけ
+    依存は __init__ で受け取る (= Constructor Injection)
+- __init__ で受け取る型はすべて Protocol (Port) なので、テストでは In-Memory 実装、
+  本番では SQL 実装、と差し替えできる。これが「Dependency Inversion」の効果
+- `with self._uow:` でトランザクション境界を表現:
+    例外時は UoW の __exit__ で rollback される設計 (実装側で書く)
+    正常時は明示的に commit() を呼ぶ
+- イベント発行を commit の「後」にしている理由:
+    commit する前にイベントを送ってしまうと、トランザクションが rollback されたときに
+    「実は起きなかったこと」を周囲に通知してしまう。これが Outbox パターンの動機 (Phase 4)
+- str(loan.id) / str(member.id):
+    Domain では MemberId VO を使うが、DTO に詰めるときは str に変換して境界の外に出す。
+    VO 側で __str__ を定義しているので f-string や str() で簡潔に書ける
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

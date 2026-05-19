@@ -1,4 +1,17 @@
-"""In-Process EventBus の実装。"""
+"""In-Process EventBus の実装。
+
+Python 学習者向けメモ — このファイルで登場する Python 機能:
+- collections.abc.Callable[[E], None]:
+    関数 (= 呼び出し可能オブジェクト) の型を表す。
+    `Callable[[引数の型のリスト], 戻り値の型]` という形。
+    ここでは「E 型を 1 引数で受け取って何も返さない関数」= ハンドラの型
+- dict.setdefault(key, default):
+    キーが存在すれば値を返し、存在しなければ default をセットして返す。
+    `dict[key] = dict.get(key, []) + [item]` の代わりにシンプルに書ける
+- def subscribe[E](self, ...):
+    Python 3.12+ のメソッド型パラメータ構文。`subscribe[BookBorrowed](...)` のように
+    型を結びつけて呼ぶことで、handler の引数型が自動的に推論される
+"""
 
 from __future__ import annotations
 

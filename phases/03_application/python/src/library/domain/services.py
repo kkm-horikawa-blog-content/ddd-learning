@@ -2,6 +2,25 @@
 
 Domain Service: 特定の Entity / VO に置くと不自然なドメインルール。
 Specification: ルールを値として持ち回り、合成可能にする。
+
+------------------------------------------------------------------
+Python 学習者向けメモ — このファイルで登場する Python 機能
+------------------------------------------------------------------
+- class X[T]:
+    Python 3.12+ の新しいジェネリクス構文。`Specification[T]` のように使うと、
+    呼び出し側で `Specification[Member]` のように T が確定する。
+    3.11 以前は `TypeVar` + `Generic[T]` を継承する書き方が必要だった。
+
+- Specification を Protocol として書く理由:
+    「ルールを値として持ち回って合成する」のが Specification パターンの肝。
+    継承ではなく Protocol で書くことで、外部のクラスを後から
+    「実は Specification として使える」と認められるようになる (= 拡張に開いている)。
+
+- AndSpec / OrSpec / NotSpec は Composite パターン:
+    既存の Specification インスタンスを組み合わせて新しい Specification を作る。
+    `AndSpec(CanBorrowSpec(), HasMembershipFeeSpec())` のように積み重ねていけるので、
+    複雑なドメインルールでも文章のように読める。
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

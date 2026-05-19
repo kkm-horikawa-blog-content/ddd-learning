@@ -4,7 +4,24 @@
 Use Case を作るためのコードはこのファイル 1 箇所だけに置く。
 
 このフェーズでは In-Memory 実装で組み立てる。
-Phase 5 の HTTP アダプタからもこれを呼ぶ（FastAPI の Depends に渡す等）。
+Phase 5 の HTTP アダプタからもこれを呼ぶ (FastAPI の Depends に渡す等)。
+
+------------------------------------------------------------------
+Python 学習者向けメモ — Composition Root を Python で素直に書く
+------------------------------------------------------------------
+- DI ライブラリ (dependency-injector / inject / FastAPI の Depends) を使わなくても、
+  ただの関数で十分という主張。Python では「明示的に >>>>>>>>>>>>>>>> 暗黙的」が筋
+- Container は dataclass:
+    Use Case とインフラの参照をまとめて持つ単純な入れ物。@dataclass で十分
+- なぜ infra (InMemoryMemberRepository 等) も Container に含めるか:
+    テストや CLI から「現在の状態を覗きたい」場面があるため。
+    本番では infra をコンテナ外に閉じ込めるのが筋だが、In-Memory 学習用なので公開
+- build_container 関数の責務:
+    1) 具体実装をすべて new する  ← ここが唯一の「具体型を知る場所」
+    2) Port (Protocol) として Use Case に渡す
+    3) 組み上がった Container を返す
+    上位層 (HTTP / CLI / テスト) は build_container() を呼ぶだけで完結
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

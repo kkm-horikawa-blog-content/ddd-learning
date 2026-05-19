@@ -1,9 +1,25 @@
 """Phase 3 統合テスト: 全 Use Case を Composition Root 経由で組み立てて、
 End-to-End シナリオを通す。
 
-ドメインユニットテスト（Phase 2 から再録不要）と違い、ここでは
+ドメインユニットテスト (Phase 2 から再録不要) と違い、ここでは
 「Use Case + Repository + UoW + EventBus が協調して動くか」を検証する。
 これが「契約テスト」の典型。
+
+------------------------------------------------------------------
+Python 学習者向けメモ — 統合テストで使う Python 機能
+------------------------------------------------------------------
+- build_container(today=...) でテスト用 Container を作る:
+    本番では SystemClock、テストでは FixedClock になる仕掛け。
+    1 関数で「全部入りインスタンス」が手に入るのが Composition Root の効用
+- isinstance(e, BookBorrowed):
+    `type(e) == BookBorrowed` でなく isinstance を使うのが Python の慣習。
+    サブクラスも True を返すので、将来のイベント拡張に強い
+- `for e in c.events.published if isinstance(e, BookBorrowed)`:
+    リスト内包表記 + 型フィルタの組み合わせ。型ガードとしても働く
+    (pyright は内包表記の中で e の型を BookBorrowed に絞り込む)
+- assert を多用するが、pytest が自動で「実際の値」を表示してくれるので
+  unittest の assertEqual のような専用 API は不要
+------------------------------------------------------------------
 """
 
 from __future__ import annotations

@@ -6,6 +6,13 @@
 
 各 Phase で **Python 実装 → Go 実装** の順に書くことで、DDD/Clean Architecture の概念を 2 つの言語で確認しつつ、Go 言語自体も並行して習得する。
 
+## 対象読者
+
+- **DDD / Clean Architecture を本格的に身につけたいエンジニア**
+- **Python を実務で使っていて、Go も触ってみたい人** (元々の主対象)
+- **Python 自体を学習中で、実用的なコードベースで使い方を見たい人**
+    - `.py` ファイルには `@dataclass(frozen=True)`、`Protocol`、`__post_init__`、`__enter__/__exit__` (context manager)、`TypeVar`、`@classmethod`、例外階層の作り方など、DDD で頻出する Python 機能の解説コメントを付けている。Python の標準機能を「実際の設計の中でどう使うか」の参考にもなる。
+
 ## 全体構造
 
 ```
@@ -68,4 +75,8 @@ phases/NN_<name>/
 
 ## ライセンス
 
-個人学習用。再配布は自由（MIT 相当）。
+MIT 相当（個人学習・自由再配布可）。
+
+## 注記
+
+このリポジトリは個人が DDD / Clean Architecture を学ぶための教材であり、本番運用される図書館システムではない。記述には誤りが含まれる可能性がある。Issue / PR は歓迎する。

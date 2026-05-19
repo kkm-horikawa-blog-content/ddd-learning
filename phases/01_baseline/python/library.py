@@ -8,6 +8,25 @@
 - Feature Envy (関数がデータを取り出して外で判断)
 - Shotgun Surgery (ルールが定数とコードに散らばる)
 - Anemic Domain Model (members/books は dict でロジックなし)
+
+------------------------------------------------------------------
+Python 学習者向けメモ — このファイルで登場する Python 機能
+------------------------------------------------------------------
+- dict[str, dict]:
+    辞書 (連想配列)。`dict[キー型, 値型]` で中身の型を表現できる (Python 3.9+)。
+    ここでは「id (str) → 会員データ (dict)」を意図している。
+    本来はクラスにすべき構造を dict で持たせているのが「Anemic Domain Model」の臭い。
+
+- date / timedelta (datetime モジュール):
+    - date: 年月日。date.today() で今日が取れる
+    - timedelta: 期間 (日数差など)。date + timedelta(days=14) で 14 日後の date が得られる
+    - (today - due_at).days で日数差を取れる
+
+- ジェネレータ式 + any(...):
+    `any(条件 for x in xs)` は「ひとつでも True なら True」。
+    内包表記の角括弧を丸括弧に変えると「ジェネレータ式」になり、リストを作らずに評価できる。
+    `return_book` で「他に延滞中のローンが残っているか」を判定するのに使う。
+------------------------------------------------------------------
 """
 
 from __future__ import annotations
